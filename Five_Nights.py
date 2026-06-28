@@ -12,10 +12,13 @@ running = False
 running2 = False
 running3 = False
 running4 = False
+running5 = False
+energy1 = 700
 timer = 0
 scremer_timer = 0
 randint1 = 0
 randint2 = 0
+randint3 = 0
 monstr_1 = 0
 night = 1
 real_time = 0
@@ -34,8 +37,7 @@ text_3 = font.render("Шукають вас, але ви сховалися", Tr
 text_4 = font.render("в лаборантській, тепер вам треба вижити...", True, (255, 255, 255))
 text_5 = font.render("(червона кнопка - on/off двері,", True, (128, 128, 128))
 text_6 = font.render("кнопка знизу - on/off камера)", True, (128, 128, 128))
-
-
+night_2 = font2.render(f"ВИ ВИЖИЛИ 5 НОЧЕЙ!", True, (255, 255, 255))
 
 screen = pygame.display.set_mode((1600, 900))
 kabinet = pygame.image.load("Nash_Kabinet.png")
@@ -71,19 +73,22 @@ monster_1 = pygame.transform.scale(monster_1, (1200, 680))
 monster_2 = pygame.image.load("Monstr_2.png")
 monster_2 = pygame.transform.scale(monster_2, (300, 300))
 
+monster_3 = pygame.image.load("Monstr_3.png")
+monster_3 = pygame.transform.scale(monster_3, (300, 300))
+
 new_game = pygame.image.load("New_game.png")
 new_game = pygame.transform.scale(new_game, (400, 170))
 
 exit_game = pygame.image.load("Exit_game.png")
 exit_game = pygame.transform.scale(exit_game, (400, 170))
 
-camera = pygame.image.load("Camera.png")
+camera = pygame.image.load("Knopka_dveri.png")
 camera = pygame.transform.scale(camera, (1200, 325))
 
 pause = pygame.image.load("Pause.png")
 pause = pygame.transform.scale(pause, (620, 300))
 
-knopka_dveri = pygame.image.load("Knopka_dveri.png")
+knopka_dveri = pygame.image.load("Camera.png")
 knopka_dveri = pygame.transform.scale(knopka_dveri, (100, 100))
 
 big_monster = pygame.image.load("Monstr_1.png")
@@ -91,6 +96,8 @@ big_monster = pygame.transform.scale(big_monster, (1480, 800))
 
 big_monster2 = pygame.image.load("Monstr_2.png")
 big_monster2 = pygame.transform.scale(big_monster2, (250, 300))
+big_monster3 = pygame.image.load("Monstr_3.png")
+big_monster3 = pygame.transform.scale(big_monster3, (250, 300))
 
 class Button:
     def __init__(self, x, y):
@@ -164,6 +171,9 @@ button3 = Button(200, 620)
 button4 = Button(850, 450)
 
 while True:
+    while running5:
+        screen.fill((0, 0, 0))
+        screen.blit(night_2, (300, 500))
     while running3:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -200,6 +210,7 @@ while True:
         screen.blit(night_1, (630, 350))
         screen.blit(text, (300, 750))
 
+        energy = 700
         real_timer = 0
         real_timer2 = 0
         real_time = 0
@@ -222,7 +233,7 @@ while True:
             button1.draw1(screen)
             button1.point2()
 
-            if scremer_timer > 10:
+            if scremer_timer > 100:
                 for i in range(1000):
                     screen.blit(scremer_1, (0, 0))
                 scremer_timer = 0
@@ -236,11 +247,12 @@ while True:
                 running = False
 
             false_timer = font3.render(f"{real_timer2}:{real_timer}", True, (0, 0, 0))
+            energy = font3.render(f"Енергія: {energy1}", True, (0, 0, 0))
 
             screen.blit(kabinet, (0, 0))
 
             screen.blit(false_timer, (1100, 360))
-
+            screen.blit(energy, (530, 100))
 
 
 
@@ -252,19 +264,18 @@ while True:
             if timer > 25:
                 randint1 = randint(1, 5)
                 randint2 = randint(1, 5)
+                randint3 = randint(1, 5)
                 timer = 0
 
 
             button4.draw4(screen)
             button4.point5()
 
-
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_LEFT:
-                    dvercicle = not dvercicle
             if dvercicle:
-                screen.blit(dveri, (-565, 135))
-                button3.draw3(screen)
+                if energy1 > 0:
+                    screen.blit(dveri, (-565, 135))
+                    energy1 -= 1
+                    button3.draw3(screen)
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
@@ -290,6 +301,16 @@ while True:
                     scremer_timer = 0
                 elif not dvercicle:
                     scremer_timer += 1
+            if randint3 == 1:
+                screen.blit(big_monster3, (110, 550))
+                screen.blit(camera, (200, 620))
+                if dvercicle:
+                    screen.blit(dveri, (-565, 135))
+                    button3.draw3(screen)
+                    button3.point4()
+                    scremer_timer = 0
+                elif not dvercicle:
+                    scremer_timer += 1
 
             button3.draw3(screen)
             button3.point4()
@@ -303,6 +324,8 @@ while True:
                     screen.blit(monster_1, (500, 100))
                 if randint2 == 1:
                     screen.blit(monster_2, (1000, 400))
+                if randint3 == 1:
+                    screen.blit(monster_3, (800, 400))
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_w:
                         is_visible = False
@@ -338,6 +361,8 @@ while True:
                     screen.blit(monster_1, (500, 100))
                 if randint2 == 2:
                     screen.blit(monster_2, (600, 400))
+                if randint3 == 2:
+                    screen.blit(monster_3, (800, 400))
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
                         is_visible2 = not is_visible2
@@ -376,6 +401,8 @@ while True:
                     screen.blit(monster_1, (500, 100))
                 if randint2 == 3:
                     screen.blit(monster_2, (600, 400))
+                if randint3 == 4:
+                    screen.blit(monster_3, (800, 400))
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
                         is_visible3 = not is_visible3
@@ -414,6 +441,8 @@ while True:
                     screen.blit(monster_1, (500, 100))
                 if randint2 == 4:
                     screen.blit(monster_2, (600, 400))
+                if randint3 == 4:
+                    screen.blit(monster_3, (800, 400))
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
                         is_visible4 = not is_visible4
@@ -451,6 +480,8 @@ while True:
                     screen.blit(monster_1, (500, 100))
                 if randint2 == 5:
                     screen.blit(monster_2, (700, 400))
+                if randint3 == 5:
+                    screen.blit(monster_3, (800, 400))
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
                         is_visible4 = not is_visible4
@@ -480,7 +511,7 @@ while True:
                         is_visible = False
                         is_visible5 = False
 
-            if scremer_timer > 10:
+            if scremer_timer > 100:
                 running2 = True
                 running = False
 
@@ -491,7 +522,7 @@ while True:
 
             real_time += 1
 
-            if real_time > 20:
+            if real_time > 200:
                 real_timer += 1
             if real_timer > 59:
                 real_timer2 += 1
@@ -501,6 +532,10 @@ while True:
                 running = False
                 running4 = True
                 night += 1
+
+            if night > 5:
+                running = False
+                running5 = True
 
         pygame.display.flip()
         clock.tick(FPS)
